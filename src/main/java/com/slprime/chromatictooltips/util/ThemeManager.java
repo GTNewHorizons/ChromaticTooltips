@@ -78,7 +78,10 @@ public class ThemeManager {
 
     public void setRendererClass(Class<? extends ITooltipRenderer> rendererClass) {
         this.rendererClass = rendererClass;
-        reloadThemes();
+
+        if (this.defaultTooltipRenderer != null) {
+            reloadThemes();
+        }
     }
 
     public boolean hasTooltipRendererFor(TooltipRequest request) {
